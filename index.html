@@ -1017,6 +1017,220 @@
   .count-up {
     display: inline-block;
   }
+
+  /* ===== MOBILE NAV ===== */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+    flex-shrink: 0;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: transform 0.3s, opacity 0.3s;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-mobile-menu {
+    display: none;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    background: rgba(10, 13, 18, 0.98);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 24px 24px;
+    flex-direction: column;
+    z-index: 98;
+  }
+  .nav-mobile-menu.open { display: flex; }
+  .nav-mobile-menu a {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .nav-mobile-menu a:last-child { border-bottom: none; }
+  .nav-mobile-menu a:hover, .nav-mobile-menu a:focus { color: var(--text-primary); }
+  .nav-mobile-menu .mob-cta {
+    margin-top: 8px;
+    display: inline-block;
+    color: var(--bg-primary);
+    background: var(--accent-green);
+    padding: 14px 24px;
+    text-align: center;
+    border-bottom: none;
+  }
+
+  /* ===== LARGE MONITORS (1440px) ===== */
+  @media (min-width: 1440px) {
+    .hero, section {
+      max-width: 1400px;
+    }
+    .trust-inner, .footer-inner {
+      max-width: 1400px;
+    }
+    .footer-disclaimer {
+      max-width: 1400px;
+    }
+  }
+
+  /* ===== ULTRA-WIDE MONITORS (1920px+) ===== */
+  @media (min-width: 1920px) {
+    :root { font-size: 17px; }
+    .hero, section {
+      max-width: 1640px;
+    }
+    .trust-inner, .footer-inner {
+      max-width: 1640px;
+    }
+    .footer-disclaimer {
+      max-width: 1640px;
+    }
+    nav { padding: 24px 80px; }
+    .hero { padding: 180px 80px 120px; gap: 120px; }
+    section { padding: 120px 80px; }
+    .trust-bar { padding: 24px 80px; }
+    footer { padding: 48px 80px; }
+    .hero { grid-template-columns: 1fr 560px; }
+  }
+
+  /* ===== TABLET LANDSCAPE (max 1024px) ===== */
+  @media (max-width: 1024px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 52px;
+      padding: 120px 40px 80px;
+    }
+    .hero-card {
+      max-width: 560px;
+    }
+    .hero-sub { max-width: 100%; }
+    .transparency-layout {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .features-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .testimonials-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pricing-grid {
+      grid-template-columns: 1fr;
+      max-width: 440px;
+    }
+  }
+
+  /* ===== TABLET PORTRAIT (max 768px) ===== */
+  @media (max-width: 768px) {
+    nav {
+      padding: 16px 24px;
+    }
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero {
+      padding: 96px 24px 64px;
+      gap: 44px;
+      min-height: auto;
+    }
+    .hero-card { max-width: 100%; }
+
+    .trust-bar { padding: 16px 0; overflow-x: auto; }
+    .trust-inner { gap: 28px; padding: 0 24px; min-width: max-content; }
+
+    section { padding: 64px 24px; }
+
+    .contrast-grid { grid-template-columns: 1fr; }
+    .contrast-col:first-child {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .contrast-col { padding: 32px 24px; }
+
+    .features-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    .pricing-grid {
+      grid-template-columns: 1fr;
+      max-width: 100%;
+    }
+
+    .transparency-layout { grid-template-columns: 1fr; gap: 40px; }
+
+    footer { padding: 28px 24px; }
+    .footer-inner {
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+    .footer-disclaimer { padding: 20px 24px 0; }
+  }
+
+  /* ===== MOBILE (max 480px) ===== */
+  @media (max-width: 480px) {
+    nav { padding: 14px 20px; }
+    .nav-mobile-menu { top: 52px; }
+
+    .hero {
+      padding: 80px 20px 52px;
+      gap: 36px;
+    }
+    h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .btn-primary { width: 100%; justify-content: center; }
+
+    .hero-card { padding: 20px 16px; }
+    .trade-row { grid-template-columns: 1fr auto; gap: 10px; }
+    .trade-badge { display: none; }
+    .card-footer-stat {
+      flex-direction: row;
+      justify-content: space-around;
+    }
+
+    section { padding: 52px 20px; }
+    .section-lead { margin-bottom: 36px; }
+    h2 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+
+    .big-number { font-size: 3rem; }
+    .month-row { grid-template-columns: 64px 1fr auto; padding: 10px 16px; }
+
+    .pricing-card { padding: 28px 20px; }
+    .feature-card { padding: 32px 24px; }
+    .testimonial-card { padding: 24px 20px; }
+    .contrast-col { padding: 28px 20px; }
+
+    .discord-btn { padding: 16px 28px; font-size: 0.75rem; width: 100%; justify-content: center; }
+
+    footer { padding: 24px 20px; }
+    .footer-disclaimer { padding: 16px 20px 0; }
+
+    .trust-inner { gap: 20px; padding: 0 20px; }
+  }
 </style>
 </head>
 <body>
@@ -1031,10 +1245,22 @@
     <li><a href="#pricing">Pricing</a></li>
   </ul>
   <a href="#pricing" class="nav-cta">Join Discord</a>
+  <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<!-- MOBILE NAV MENU -->
+<div class="nav-mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile menu">
+  <a href="#why" class="mob-link">Why Us</a>
+  <a href="#features" class="mob-link">Features</a>
+  <a href="#results" class="mob-link">Results</a>
+  <a href="#pricing" class="mob-link">Pricing</a>
+  <a href="#pricing" class="mob-cta">Join Discord</a>
+</div>
+
 <!-- TICKER TAPE -->
-<div style="margin-top:64px;">
+<div style="margin-top:64px;" class="ticker-spacer">
   <div class="ticker-wrap">
     <div class="ticker-track">
       <span class="ticker-item">SPY 480C +142% <span class="ticker-sep">|</span></span>
@@ -1531,6 +1757,33 @@
   document.querySelectorAll('.hero .fade-in').forEach(el => {
     setTimeout(() => el.classList.add('visible'), 100);
   });
+
+  // Mobile hamburger menu
+  const hamburger = document.querySelector('.nav-hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Adjust ticker spacer margin for mobile nav height
+  function adjustTickerSpacer() {
+    const navH = document.querySelector('nav').offsetHeight;
+    document.querySelector('.ticker-spacer').style.marginTop = navH + 'px';
+  }
+  adjustTickerSpacer();
+  window.addEventListener('resize', adjustTickerSpacer);
 </script>
 </body>
 </html>
